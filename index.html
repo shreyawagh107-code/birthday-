@@ -1,0 +1,615 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise from Dhokla</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #fff0f5;
+    color: #654b50;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 20px;
+    animation: appear 1s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    margin: 15px;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 12px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    margin: 12px;
+    border-radius: 30px;
+    background: #e99aaf;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 15px #d99aaa55;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: #d77d99;
+}
+
+.emoji {
+    font-size: 5rem;
+    margin: 15px;
+}
+
+.small {
+    font-size: .9rem;
+    opacity: .8;
+}
+
+/* WELCOME */
+
+#welcome {
+    background: linear-gradient(135deg, #ffe0e9, #fff5e8);
+}
+
+/* COZY ROOM */
+
+#room {
+    background: #17152a;
+    color: #fff0d5;
+    position: relative;
+    overflow: hidden;
+    transition: background 2s;
+}
+
+#room.lit {
+    background: linear-gradient(135deg, #44304b, #a46b79, #f1bd9e);
+}
+
+.room-window {
+    width: 180px;
+    height: 190px;
+    border: 7px solid #b68b79;
+    border-radius: 90px 90px 8px 8px;
+    background: #272744;
+    margin: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: 2s;
+}
+
+.lit .room-window {
+    background: linear-gradient(#f8c9a4, #fce8bb);
+}
+
+.window-star {
+    color: #fff4b5;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 25px;
+    left: 40px;
+}
+
+.lights {
+    display: flex;
+    gap: 25px;
+    margin: 20px;
+    opacity: 0;
+    transition: 2s;
+}
+
+.lit .lights {
+    opacity: 1;
+}
+
+.bulb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffe8a0;
+    box-shadow: 0 0 25px 10px #ffe8a088;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #ffe8a0; }
+    to { box-shadow: 0 0 30px 15px #ffe8a088; }
+}
+
+.room-lamp {
+    font-size: 3rem;
+    opacity: 0;
+    transition: 2s;
+}
+
+.lit .room-lamp {
+    opacity: 1;
+}
+
+#roomNext {
+    display: none;
+}
+
+/* VINTAGE LETTER */
+
+#letterPage {
+    background: #f7e9d3;
+}
+
+.envelope {
+    font-size: 6rem;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.envelope:hover {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.letter {
+    background: #fff8e9;
+    max-width: 650px;
+    padding: 35px;
+    margin: 20px auto;
+    border: 2px solid #d7b98c;
+    box-shadow: 0 10px 30px #7a553322;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+#typedLetter {
+    white-space: pre-line;
+}
+
+/* FOOD AND DATE OPTIONS */
+
+.choice {
+    background: #fff;
+    padding: 22px;
+    border-radius: 22px;
+    margin: 10px;
+    min-width: 190px;
+    max-width: 280px;
+    box-shadow: 0 5px 20px #c58b9c33;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.choice:hover {
+    transform: translateY(-6px);
+    background: #ffe5ed;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 850px;
+}
+
+.choice span {
+    font-size: 2.7rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* FINAL BIRTHDAY */
+
+#birthday {
+    background: linear-gradient(135deg, #ffd9e7, #fff0d2, #f9d6e6);
+}
+
+.cake {
+    font-size: 7rem;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.cake:hover {
+    transform: scale(1.15);
+}
+
+#finalMessage {
+    display: none;
+}
+
+#blast {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: #ffffff;
+    animation: blastFlash .8s ease;
+}
+
+@keyframes blastFlash {
+    0% { opacity: 0; }
+    30% { opacity: .95; }
+    100% { opacity: 0; }
+}
+
+.bigWish {
+    font-size: clamp(2rem, 8vw, 5rem);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    color: #d34e83;
+    animation: birthdayPop 1s ease infinite alternate;
+}
+
+@keyframes birthdayPop {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+.candy {
+    position: fixed;
+    top: -40px;
+    z-index: 20;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="page active" id="welcome">
+    <div class="emoji">🧸</div>
+    <h1>Hiiii, you!</h1>
+    <p>A tiny little surprise has been prepared just for you...</p>
+    <p class="small">Made with love by Dhokla ♡</p>
+    <button onclick="next('room')">Open your surprise 💗</button>
+</section>
+
+
+<!-- PAGE 2: COZY ROOM -->
+
+<section class="page" id="room">
+    <h1>Welcome to your little room 🌙</h1>
+    <p>It's a little dark in here...</p>
+
+    <div class="room-window">
+        <span class="window-star">✦</span>
+        <span class="window-star" style="top:90px;left:110px;">✧</span>
+    </div>
+
+    <div class="lights">
+        <div class="bulb"></div>
+        <div class="bulb"></div>
+        <div class="bulb"></div>
+        <div class="bulb"></div>
+        <div class="bulb"></div>
+    </div>
+
+    <div class="room-lamp">🛋️ 🪔 🧸</div>
+
+    <button id="lightButton" onclick="turnOnLights()">
+        Turn on the lights ✨
+    </button>
+
+    <p id="roomText"></p>
+
+    <button id="roomNext" onclick="next('letterPage')">
+        Let's go ahead 💗
+    </button>
+</section>
+
+
+<!-- PAGE 3: LETTER -->
+
+<section class="page" id="letterPage">
+    <h1>A little letter for you 💌</h1>
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p>Tap the envelope to open your letter</p>
+    <button onclick="openLetter()">Open my letter</button>
+
+    <div class="letter" id="letterBox" style="display:none;">
+        <div id="typedLetter"></div>
+        <p style="text-align:right;">Forever your Dhokla ♡</p>
+    </div>
+
+    <button id="letterNext" style="display:none;" onclick="next('food')">
+        Continue 💗
+    </button>
+</section>
+
+
+<!-- PAGE 4: FOOD CHOICE -->
+
+<section class="page" id="food">
+    <div class="emoji">🍽️</div>
+    <h1>Now, something important!</h1>
+    <p>What would you like to eat on your special day?</p>
+
+    <div class="choices">
+        <div class="choice" onclick="chooseFood('Waffles 🧇')">
+            <span>🧇</span>
+            <b>Waffles</b>
+            <p>Sweet and delicious!</p>
+        </div>
+
+        <div class="choice" onclick="chooseFood('Pizza 🍕')">
+            <span>🍕</span>
+            <b>Pizza</b>
+            <p>A cheesy little treat!</p>
+        </div>
+
+        <div class="choice" onclick="chooseFood('Something else 🍰')">
+            <span>🍰</span>
+            <b>Something else</b>
+            <p>Your choice, your rules!</p>
+        </div>
+    </div>
+
+    <p id="foodResult"></p>
+    <button id="foodNext" style="display:none;" onclick="next('date')">
+        Let's go ahead 💗
+    </button>
+</section>
+
+
+<!-- PAGE 5: DATE CHOICE -->
+
+<section class="page" id="date">
+    <div class="emoji">🌷</div>
+    <h1>One more little question...</h1>
+    <p>What kind of date would you choose?</p>
+
+    <div class="choices">
+        <div class="choice" onclick="chooseDate('A movie date 🎬')">
+            <span>🎬</span>
+            <b>Movie date</b>
+        </div>
+
+        <div class="choice" onclick="chooseDate('A cozy date at home 🏡')">
+            <span>🏡</span>
+            <b>Date at home</b>
+        </div>
+
+        <div class="choice" onclick="chooseDate('Somewhere in the mountains 🏔️')">
+            <span>🏔️</span>
+            <b>Mountains</b>
+        </div>
+    </div>
+
+    <p id="dateResult"></p>
+    <button id="dateNext" style="display:none;" onclick="next('birthday')">
+        One last surprise 🎀
+    </button>
+</section>
+
+
+<!-- PAGE 6: BIRTHDAY -->
+
+<section class="page" id="birthday">
+    <div class="emoji">👶🏻💗</div>
+    <h1>Someone has a birthdayyyy!</h1>
+    <p>A tiny baby has a special wish for you...</p>
+
+    <div class="cake" onclick="cutCake()">🎂</div>
+    <p>Tap the cake to cut it! ✨</p>
+
+    <div id="cakeMessage"></div>
+
+    <div id="finalMessage">
+        <div class="bigWish">
+            HAPPPYYYYYY<br>
+            BIRTHDAYYYYYYYYY<br>
+            SIRRRRRRR!!!
+        </div>
+
+        <div class="emoji">🎉🎂🎈💗</div>
+        <h1>LOVE YOUUUUU!!! 💗</h1>
+        <p>May your day be filled with happiness, laughter, sweets and endless memories!</p>
+        <p>Lots and lots of love,</p>
+        <h1>Dhokla ♡</h1>
+        <button onclick="rainCandies()">MORE CANDIESSS 🍬</button>
+    </div>
+</section>
+
+<div id="blast"></div>
+
+<script>
+
+// PAGE NAVIGATION
+
+function next(id) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+
+// ROOM LIGHTS
+
+function turnOnLights() {
+    const room = document.getElementById('room');
+
+    room.classList.add('lit');
+
+    document.getElementById('lightButton').style.display = 'none';
+    document.getElementById('roomText').innerHTML =
+        "A little warmth, a little sparkle, and a cozy room just for you. ✨";
+
+    document.getElementById('roomNext').style.display = 'inline-block';
+
+    rainCandies();
+}
+
+
+// LETTER
+
+const letterText = `My dear birthday boy,
+
+Today is all about YOU!
+
+I hope your day is filled with the biggest smiles,
+the sweetest surprises and all the happiness
+that you deserve.
+
+May every little wish of yours come true.
+Keep smiling, keep shining and never stop being
+the wonderful person you are.
+
+Here's to more laughter, more adventures,
+more beautiful memories and lots of cake!
+
+Happy Birthday once again!
+
+With lots of love,
+Dhokla ♡`;
+
+let letterOpened = false;
+
+function openLetter() {
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    document.getElementById('letterBox').style.display = 'block';
+
+    const output = document.getElementById('typedLetter');
+    let i = 0;
+
+    function typeLetter() {
+        if (i < letterText.length) {
+            output.textContent += letterText.charAt(i);
+            i++;
+            setTimeout(typeLetter, 35);
+        } else {
+            document.getElementById('letterNext').style.display = 'inline-block';
+        }
+    }
+
+    typeLetter();
+}
+
+
+// FOOD CHOICE
+
+function chooseFood(food) {
+    document.getElementById('foodResult').innerHTML =
+        "YAY! Today's treat: " + food + " 💗";
+
+    document.getElementById('foodNext').style.display = 'inline-block';
+}
+
+
+// DATE CHOICE
+
+function chooseDate(date) {
+    document.getElementById('dateResult').innerHTML =
+        "Your chosen date: " + date + " 💗";
+
+    document.getElementById('dateNext').style.display = 'inline-block';
+}
+
+
+// CAKE CUTTING AND BIG BIRTHDAY BLAST
+
+let cakeCut = false;
+
+function cutCake() {
+    if (cakeCut) return;
+
+    cakeCut = true;
+
+    document.getElementById('cakeMessage').innerHTML =
+        "<h1>YAYYYYY! Cake time! 🎂</h1>";
+
+    document.getElementById('finalMessage').style.display = 'block';
+
+    const blast = document.getElementById('blast');
+    blast.style.display = 'block';
+
+    setTimeout(() => {
+        blast.style.display = 'none';
+    }, 800);
+
+    rainCandies();
+
+    setTimeout(rainCandies, 500);
+    setTimeout(rainCandies, 1000);
+    setTimeout(rainCandies, 1500);
+}
+
+
+// CANDY RAIN
+
+function rainCandies() {
+    const candies = ['🍬', '🍭', '🎊', '🎉', '💗', '✨', '🎈', '🌸'];
+
+    for (let i = 0; i < 45; i++) {
+        const candy = document.createElement('div');
+
+        candy.className = 'candy';
+        candy.innerHTML = candies[Math.floor(Math.random() * candies.length)];
+
+        candy.style.left = Math.random() * 100 + 'vw';
+        candy.style.animationDuration = (2 + Math.random() * 3) + 's';
+        candy.style.fontSize = (18 + Math.random() * 25) + 'px';
+
+        document.body.appendChild(candy);
+
+        setTimeout(() => candy.remove(), 5500);
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
